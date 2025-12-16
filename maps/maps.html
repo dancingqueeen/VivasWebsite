@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interactive Travel Map - Vivas Trips</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../home/style.css"> <!-- FIXED: Go UP one level -->
+    <link rel="stylesheet" href="maps.css"> <!-- Same folder -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Favicon & meta tags -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+    <meta name="theme-color" content="#1a6dbe">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+
+<body>
+    <!-- Header Section -->
+<header class="header">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <!-- Brand/Logo -->
+            <a class="navbar-brand" href="../home/index.html"> <!-- Go UP one level -->
+                <span class="brand-glow">Vivas Trip</span>
+                <small class="slogan">Explore More. Worry Less.</small>
+            </a>
+            
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Navigation Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <!-- Home -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../home/index.html"> <!-- Go UP one level -->
+                            <i class="fa fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <!-- Book a Trip -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../booking/booking.html"> <!-- FIXED: Go UP one level -->
+                            <i class="fa fa-plane me-1"></i>Book a Trip
+                        </a>
+                    </li>
+                    <!-- Custom Booking -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../custom/custom.html"> <!-- Go UP one level -->
+                            <i class="fa fa-cogs me-1"></i>Custom Booking
+                        </a>
+                    </li>
+                    <!-- Special Deals -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../deals/deals.html"> <!-- Go UP one level -->
+                            <i class="fa fa-percent me-1"></i>Special Deals
+                        </a>
+                    </li>
+                    <!-- Maps (Current Page) -->
+                    <li class="nav-item">
+                        <a class="nav-link active" href="maps.html"> <!-- FIXED: Same folder -->
+                            <i class="fa fa-map-marker me-1"></i>Maps
+                        </a>
+                    </li>
+                    <!-- Contact Us -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../contact/contact.html"> <!-- Go UP one level -->
+                            <i class="fa fa-envelope me-1"></i>Contact Us
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Header Actions (Login Button) -->
+                <div class="header-actions ms-3">
+                    <a href="../Login/dummy/index.html" class="login-btn"> <!-- Go UP one level -->
+                        <i class="fa fa-user me-1"></i>Logout
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+    <!-- Map Hero Section -->
+    <section class="map-hero">
+        <div class="container">
+            <div class="map-hero-content">
+                <h1>Explore World Destinations</h1>
+                <p class="slogan">Explore more. Worry Less.</p>
+                <p>Discover amazing travel spots around the globe with our interactive map</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Map Section -->
+    <section class="main-map-section">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Map Controls Sidebar -->
+                <div class="col-md-4 col-lg-3 map-sidebar">
+                    <div class="map-controls-panel">
+                        <h3>
+                            <span><i class="fa fa-map me-2"></i>Map Controls</span>
+                            <button class="panel-toggle" id="closePanelBtn" title="Close Controls">
+                                <i class="fa fa-times"></i>
+                            </button>
+                        </h3>
+                        
+                        <!-- Search Box -->
+                        <div class="search-box mb-4">
+                            <label for="mapSearch" class="form-label">Search Destinations</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="mapSearch" placeholder="Enter destination...">
+                                <button class="btn btn-primary" type="button" id="searchMapBtn">
+                                    <i class="fa fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="quick-actions mb-4">
+                            <h5>Quick Actions</h5>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-outline-primary" id="resetViewBtn">
+                                    <i class="fa fa-globe me-2"></i>Reset View
+                                </button>
+                                <button class="btn btn-outline-secondary" id="locateMeBtn">
+                                    <i class="fa fa-location-arrow me-2"></i>Locate Me
+                                </button>
+                                <button class="btn btn-outline-success" id="showAllBtn">
+                                    <i class="fa fa-eye me-2"></i>Show All Destinations
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Route Planning Section -->
+                        <div class="route-planning-section mb-4">
+                            <h5><i class="fa fa-route me-2"></i>Plan Your Route</h5>
+                            
+                            <div class="route-input-group">
+                                <label for="startLocation">Start Location:</label>
+                                <div class="position-relative">
+                                    <input type="text" id="startLocation" class="route-input" placeholder="Enter city or use my location">
+                                </div>
+                                <small class="text-muted">Type city name and press Enter, or click to use current location</small>
+                            </div>
+                            
+                            <div class="route-input-group">
+                                <label for="destinationType">Destination Type:</label>
+                                <select id="destinationType" class="route-input">
+                                    <option value="all">All Destinations</option>
+                                    <option value="urban">Urban Cities</option>
+                                    <option value="nature">Nature & Parks</option>
+                                    <option value="beach">Beach Destinations</option>
+                                    <option value="historical">Historical Sites</option>
+                                    <option value="cultural">Cultural Experiences</option>
+                                    <option value="adventure">Adventure Sports</option>
+                                </select>
+                            </div>
+                            
+                            <div class="route-input-group">
+                                <label for="destination">Choose Destination:</label>
+                                <select id="destination" class="route-input">
+                                    <option value="">Select destination</option>
+                                </select>
+                            </div>
+                            
+                            <div class="route-buttons">
+                                <button class="route-btn primary" id="calculateRouteBtn">
+                                    <i class="fa fa-map-signs"></i> Show Route
+                                </button>
+                                <button class="route-btn secondary" id="clearRouteBtn">
+                                    <i class="fa fa-times"></i> Clear Route
+                                </button>
+                            </div>
+
+                            <!-- Clear All Button -->
+                            <div class="route-buttons mt-2">
+                                <button class="clear-all-btn" id="clearAllBtn">
+                                    <i class="fa fa-trash"></i> Clear All
+                                </button>
+                            </div>
+                            
+                            <div class="route-info hidden" id="routeInfo">
+                                <strong>Route Information:</strong>
+                                <div class="route-details" id="routeDetails"></div>
+                            </div>
+                        </div>
+
+                        <!-- Selected Destination Info -->
+                        <div class="selected-destination" id="selectedDestination">
+                            <h5><i class="fa fa-info-circle me-2"></i>Destination Info</h5>
+                            <div class="destination-info" id="destinationInfo">
+                                <p class="text-muted">Click on a marker to see details</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Map -->
+                <div class="col-md-8 col-lg-9 map-container">
+                    <div id="main-map"></div>
+                    <!-- Loading indicator -->
+                    <div id="mapLoading" class="map-loading hidden">
+                        <div class="loading-spinner">
+                            <i class="fa fa-globe fa-spin"></i>
+                            <div>Loading destinations worldwide...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h4 class="brand-glow">Vivas Trips Maps</h4>
+                    <p>Explore the world with our interactive destination map. Find your next adventure with real-time data and smart recommendations.</p>
+                </div>
+                <div class="col-md-4">
+                    <h4>Quick Links</h4>
+                    <p><a href="../home/index.html">Home</a></p> <!-- FIXED: Go UP one level -->
+                    <p><a href="../booking/booking.html">Bookings</a></p> <!-- FIXED: Go UP one level -->
+                    <p><a href="../home/index.html#destinations">Destinations</a></p> <!-- FIXED: Go UP one level -->
+                </div>
+                <div class="col-md-4">
+                    <h4>Contact Info</h4>
+                    <p><i class="fa fa-phone-square me-2"></i> +1 254-78533</p>
+                    <p><i class="fa fa-envelope me-2"></i> hello@vivastrips.com</p>
+                    <p><i class="fa fa-map-marker me-2"></i> 123 Travel Street</p>
+                </div>
+            </div>
+            <hr>
+            <p class="copyright">Made with <i class="fa fa-heart"></i> by Vivas Trips Team</p>
+        </div>
+    </footer>
+
+    <!-- Floating Toggle Button -->
+    <button class="floating-toggle hidden" id="openPanelBtn" title="Open Controls">
+        <i class="fa fa-map"></i>
+    </button>
+
+    <!-- Load scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="maps.js"></script> <!-- Same folder -->
+
+    <script>
+        // Initialize map when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Vivas Trips Maps page loaded');
+            
+            // Setup panel toggle functionality
+            setupPanelToggle();
+            
+            // Initialize the main map
+            if (typeof vivasMap !== 'undefined') {
+                vivasMap.initializeMainMap();
+            }
+            
+            // Setup event listeners
+            setupMapControls();
+            
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('.header');
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        });
+
+        function setupPanelToggle() {
+            const closePanelBtn = document.getElementById('closePanelBtn');
+            const openPanelBtn = document.getElementById('openPanelBtn');
+            const mapSidebar = document.querySelector('.map-sidebar');
+            const mapContainer = document.querySelector('.map-container');
+            
+            if (closePanelBtn && openPanelBtn && mapSidebar) {
+                // Close panel
+                closePanelBtn.addEventListener('click', () => {
+                    mapSidebar.classList.add('collapsed');
+                    mapContainer.classList.add('fullscreen');
+                    openPanelBtn.classList.remove('hidden');
+                    
+                    // Update map size after panel closes
+                    setTimeout(() => {
+                        if (window.vivasMap && window.vivasMap.map) {
+                            window.vivasMap.map.invalidateSize();
+                        }
+                    }, 300);
+                });
+                
+                // Open panel
+                openPanelBtn.addEventListener('click', () => {
+                    mapSidebar.classList.remove('collapsed');
+                    mapContainer.classList.remove('fullscreen');
+                    openPanelBtn.classList.add('hidden');
+                    
+                    // Update map size after panel opens
+                    setTimeout(() => {
+                        if (window.vivasMap && window.vivasMap.map) {
+                            window.vivasMap.map.invalidateSize();
+                        }
+                    }, 300);
+                });
+            }
+        }
+
+        function setupMapControls() {
+            // Search functionality
+            const searchBtn = document.getElementById('searchMapBtn');
+            const searchInput = document.getElementById('mapSearch');
+            
+            if (searchBtn && searchInput) {
+                searchBtn.addEventListener('click', function() {
+                    const query = searchInput.value.trim();
+                    if (query && typeof vivasMap !== 'undefined') {
+                        vivasMap.focusOnDestination(query);
+                    }
+                });
+
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const query = searchInput.value.trim();
+                        if (query && typeof vivasMap !== 'undefined') {
+                            vivasMap.focusOnDestination(query);
+                        }
+                    }
+                });
+            }
+
+            // Reset view
+            const resetBtn = document.getElementById('resetViewBtn');
+            if (resetBtn && typeof vivasMap !== 'undefined') {
+                resetBtn.addEventListener('click', function() {
+                    vivasMap.resetView();
+                });
+            }
+
+            // Locate me
+            const locateBtn = document.getElementById('locateMeBtn');
+            if (locateBtn && typeof vivasMap !== 'undefined') {
+                locateBtn.addEventListener('click', function() {
+                    vivasMap.locateUser();
+                });
+            }
+
+            // Show all destinations
+            const showAllBtn = document.getElementById('showAllBtn');
+            if (showAllBtn && typeof vivasMap !== 'undefined') {
+                showAllBtn.addEventListener('click', function() {
+                    vivasMap.showAllMarkers();
+                });
+            }
+
+            // Route planning
+            const calculateRouteBtn = document.getElementById('calculateRouteBtn');
+            if (calculateRouteBtn && typeof vivasMap !== 'undefined') {
+                calculateRouteBtn.addEventListener('click', function() {
+                    vivasMap.calculateRoute();
+                });
+            }
+
+            // Clear route
+            const clearRouteBtn = document.getElementById('clearRouteBtn');
+            if (clearRouteBtn && typeof vivasMap !== 'undefined') {
+                clearRouteBtn.addEventListener('click', function() {
+                    vivasMap.clearRoute();
+                });
+            }
+
+            // Clear all
+            const clearAllBtn = document.getElementById('clearAllBtn');
+            if (clearAllBtn && typeof vivasMap !== 'undefined') {
+                clearAllBtn.addEventListener('click', function() {
+                    vivasMap.clearAll();
+                });
+            }
+
+            // Filter destinations by type
+            const destinationType = document.getElementById('destinationType');
+            if (destinationType && typeof vivasMap !== 'undefined') {
+                destinationType.addEventListener('change', function() {
+                    vivasMap.filterDestinationsByType();
+                });
+            }
+
+            // Start location input - enhanced functionality
+            const startLocationInput = document.getElementById('startLocation');
+            if (startLocationInput && typeof vivasMap !== 'undefined') {
+                // Use current location on focus
+                startLocationInput.addEventListener('focus', function() {
+                    vivasMap.getUserLocation();
+                });
+
+                // Search for custom location on Enter key
+                startLocationInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const locationName = startLocationInput.value.trim();
+                        if (locationName) {
+                            vivasMap.geocodeAndSetStartLocation(locationName);
+                        }
+                    }
+                });
+            }
+        }
+
+        // Global function to auto-fill destination in forms
+        window.autoFillDestination = function(destinationName) {
+            const hotelDestination = document.getElementById('destination');
+            const flightDestination = document.getElementById('toCity');
+            const activityDestination = document.getElementById('activityDestination');
+            
+            if (hotelDestination) hotelDestination.value = destinationName;
+            if (flightDestination) flightDestination.value = destinationName;
+            if (activityDestination) activityDestination.value = destinationName;
+            
+            console.log('Destination selected:', destinationName);
+            
+            if (window.vivasMap) {
+                window.vivasMap.showSearchMessage(`Destination "${destinationName}" selected!`, 'success');
+            }
+        };
+    </script>
+
+    <style>
+        /* Enhanced styles for new features */
+        .position-relative {
+            position: relative;
+        }
+    
+        
+        .hidden {
+            display: none !important;
+        }
+    
+        
+        /* Maps page specific body padding */
+        body {
+            padding-top: 100px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 90px;
+            }
+        }
+    </style>
+</body>
+</html>

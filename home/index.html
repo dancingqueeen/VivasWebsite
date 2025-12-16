@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vivas Trip - Your Adventure Awaits</title>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="search.css">
+    <link rel="stylesheet" href="chatbot.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Favicon & meta tags -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+    <meta name="theme-color" content="#1a6dbe">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+
+<body>
+<!-- Header Section -->
+<header class="header">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <!-- Brand/Logo -->
+            <a class="navbar-brand" href="index.html"> <!-- FIXED: Same folder -->
+                <span class="brand-glow">Vivas Trip</span>
+                <small class="slogan">Explore More. Worry Less.</small>
+            </a>
+            
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Navigation Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <!-- Home (Current Page) -->
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html"> <!-- FIXED: Same folder -->
+                            <i class="fa fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <!-- Book a Trip -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../booking/booking.html"> <!-- FIXED: Go UP one level -->
+                            <i class="fa fa-plane me-1"></i>Book a Trip
+                        </a>
+                    </li>
+                    <!-- Custom Booking -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../custom/custom.html"> <!-- FIXED: Go UP one level -->
+                            <i class="fa fa-cogs me-1"></i>Custom Booking
+                        </a>
+                    </li>
+                    <!-- Special Deals -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../deals/deals.html"> <!-- FIXED: Go UP one level -->
+                            <i class="fa fa-percent me-1"></i>Special Deals
+                        </a>
+                    </li>
+                    <!-- Maps -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../maps/maps.html"> <!-- FIXED: Go UP one level -->
+                            <i class="fa fa-map-marker me-1"></i>Maps
+                        </a>
+                    </li>
+                    <!-- Contact Us -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../contact/contact.html"> <!-- FIXED: Go UP one level -->
+                            <i class="fa fa-envelope me-1"></i>Contact Us
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Header Actions (Login Button) -->
+                <div class="header-actions ms-3">
+                    <a href="../Login/dummy/index.html" class="login-btn"> <!-- FIXED: Go UP one level -->
+                        <i class="fa fa-user me-1"></i>Logout
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home/Hero Section -->
+        <section class="home" id="home">
+            <!-- Search Bar in Home Page -->
+            <div class="home-search-container">
+                <div class="container">
+                    <div class="home-search-wrapper">
+                        <div class="input-group home-search">
+                            <input type="text" class="form-control" placeholder="🌍 Search Country or City..." id="searchInput">
+                            <button class="input-group-text btn" type="button" id="searchBtn">
+                                <i class="fa fa-search me-2"></i>Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Search Popup -->
+            <div id="searchPopup" class="search-popup-overlay">
+                <div class="search-popup-content">
+                    <button class="search-popup-close" id="closeSearchPopup">
+                        <i class="fa fa-times"></i>
+                    </button>
+                    
+                    <div class="search-popup-header">
+                        <h2>Search Results</h2>
+                        <div class="search-query-display" id="searchQueryDisplay"></div>
+                    </div>
+                    
+                    <div id="searchResults" class="search-results-container">
+                        <!-- Search results will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="home__content">
+                <!-- Radio inputs for pure CSS slider -->
+                <input type="radio" name="slider" id="slide1" class="slide-radio" checked hidden>
+                <input type="radio" name="slider" id="slide2" class="slide-radio" hidden>
+                <input type="radio" name="slider" id="slide3" class="slide-radio" hidden>
+                <input type="radio" name="slider" id="slide4" class="slide-radio" hidden>
+                <input type="radio" name="slider" id="slide5" class="slide-radio" hidden>
+                <input type="radio" name="slider" id="slide6" class="slide-radio" hidden>
+                <input type="radio" name="slider" id="slide7" class="slide-radio" hidden>
+                <input type="radio" name="slider" id="slide8" class="slide-radio" hidden>
+                
+                <div class="home__slider">
+                <div class="home__slider-wrapper">
+                    <!-- Slide 1 -->
+                    <article class="home__slide slide-1">
+                        <div class="home__slide__image">
+                            <img src="images_Home/Home-01.jpg" alt="Adventure" />
+                        </div>
+                        <div class="home__slide__text">
+                            <div class="heading">
+                                <h1>Embark  <br />on Unforgettable Adventures</h1>
+                            </div>
+                            <div class="text">
+                                Are you ready to explore the world's most captivating destinations? 
+                                Vivas Trip is your ultimate travel companion, offering a gateway to a world of 
+                                enchanting experiences and breathtaking landscapes.
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Slide 2 -->
+                    <article class="home__slide slide-2">
+                        <div class="home__slide__image">
+                            <img src="images_Home/Home-02.jpg" alt="New Horizons" />
+                        </div>
+                        <div class="home__slide__text">
+                            <div class="heading">
+                                <h1>Discover <br />New Horizons</h1>
+                            </div>
+                            <div class="text">
+                                There's a whole world waiting for you, 
+                                filled with new experiences and hidden gems. 
+                                At Vivas Trip, we help you step beyond the ordinary and into the extraordinary. 
+                                Discover new horizons and explore uncharted territories that will awaken your sense of wonder.
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Slide 3 -->
+                    <article class="home__slide slide-3">
+                        <div class="home__slide__image">
+                            <img src="images_Home/Home-03.jpg" alt="Travel Stories" />
+                        </div>
+                        <div class="home__slide__text">
+                            <div class="heading">
+                                <h1>Inspiring <br />Travel Stories</h1>
+                            </div>
+                            <div class="text">
+                                Every destination has a story, and every journey is an adventure 
+                                waiting to unfold. Vivas Trip is not just about destinations;
+                                it's about creating stories that inspire and memories that last a
+                                lifetime. Join us and be part of a world full of extraordinary 
+                                tales and unforgettable moments.
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Slide 4 -->
+                    <article class="home__slide slide-4">
+                        <div class="home__slide__image">
+                            <img src="images_Home/Home-04.jpg" alt="Adventure Awaits" />
+                        </div>
+                        <div class="home__slide__text">
+                            <div class="heading">
+                                <h1>Your <br />Adventure Awaits</h1>
+                            </div>
+                            <div class="text">
+                            Your next great adventure is calling. Vivas Trip is here to take you on a journey to the world's most awe-inspiring destinations. 
+                            Whether you're traveling for relaxation, exploration, or thrill, your adventure awaits, and we are here to guide you every step of the way.
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Slide 5 -->
+                    <article class="home__slide slide-5">
+                        <div class="home__slide__image">
+                            <img src="images_Home/Home-05.jpg" alt="Inner Explorer" />
+                        </div>
+                        <div class="home__slide__text">
+                            <div class="heading">
+                                <h1>Unleash <br />Your Inner Explorer</h1>
+                            </div>
+                            <div class="text">
+                                It's time to break free from the ordinary and discover the world as 
+                                you've never seen it before. With Vivas Trip, you have the 
+                                freedom to unleash your inner explorer. From hidden beaches to ancient 
+                                ruins, embark on a journey that will awaken the true adventurer in you.
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Slide 6 -->
+                    <article class="home__slide slide-6">
+                        <div class="home__slide__image">
+                            <img src="images_Home/Home-06.jpg" alt="Beyond Boundaries" />
+                        </div>
+                        <div class="home__slide__text">
+                            <div class="heading">
+                                <h1>Travel <br />Beyond Boundaries</h1>
+                            </div>
+                            <div class="text">
+                                Life is too short to stay in one place. 
+                                Vivas Trip invites you to break 
+                                boundaries and explore the world without limits. 
+                                Go beyond the typical tourist spots and experience 
+                                destinations that will broaden your perspectives 
+                                and change the way you see the world.
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Slide 7 -->
+                    <article class="home__slide slide-7">
+                        <div class="home__slide__image">
+                            <img src="images_Home/Home-07.jpg" alt="Dreams Take Flight" />
+                        </div>
+                        <div class="home__slide__text">
+                            <div class="heading">
+                                <h1>Where <br />Dreams Take Flight</h1>
+                            </div>
+                            <div class="text">
+                                At Vivas Trip, we turn your travel dreams into reality. 
+                                Whether it's soaring over majestic landscapes or walking through vibrant 
+                                cities, we offer a gateway to experiences that will elevate your travel 
+                                dreams and make them take flight in ways you've always imagined.
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Slide 8 -->
+                    <article class="home__slide slide-8">
+                        <div class="home__slide__image">
+                            <img src="images_Home/Home-08.jpg" alt="World Beauty" />
+                        </div>
+                        <div class="home__slide__text">
+                            <div class="heading">
+                                <h1>Unlock the Beauty<br /> of the World</h1>
+                            </div>
+                            <div class="text">
+                            The world is full of breathtaking beauty, and Vivas Trip 
+                            is your key to unlocking it. From snow-capped mountains 
+                            to sun-kissed beaches, discover the beauty of nature, culture,
+                                and history. Let us take you to places that will leave you in
+                                awe and inspire a deeper connection to the world around you.
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+                            
+                        <!-- Thumbnails - HORIZONTAL POSITIONING -->
+            <aside class="home__thumbnails">
+                <div class="home__thumbnails-wrapper">
+                    <!-- Thumbnail 1 -->
+                    <label for="slide1" class="home__thumbnail">
+                        <div class="home__thumbnail__image">
+                            <img src="images_Home/Home-01.jpg" alt="Adventure Thumbnail" />
+                        </div>
+                    </label>
+                    
+                    <!-- Thumbnail 2 -->
+                    <label for="slide2" class="home__thumbnail">
+                        <div class="home__thumbnail__image">
+                            <img src="images_Home/Home-02.jpg" alt="Horizons Thumbnail" />
+                        </div>
+                    </label>
+                    
+                    <!-- Thumbnail 3 -->
+                    <label for="slide3" class="home__thumbnail">
+                        <div class="home__thumbnail__image">
+                            <img src="images_Home/Home-03.jpg" alt="Stories Thumbnail" />
+                        </div>
+                    </label>
+                    
+                    <!-- Thumbnail 4 -->
+                    <label for="slide4" class="home__thumbnail">
+                        <div class="home__thumbnail__image">
+                            <img src="images_Home/Home-04.jpg" alt="Adventure Awaits Thumbnail" />
+                        </div>
+                    </label>
+                    
+                    <!-- Thumbnail 5 -->
+                    <label for="slide5" class="home__thumbnail">
+                        <div class="home__thumbnail__image">
+                            <img src="images_Home/Home-05.jpg" alt="Inner Explorer Thumbnail" />
+                        </div>
+                    </label>
+                    
+                    <!-- Thumbnail 6 -->
+                    <label for="slide6" class="home__thumbnail">
+                        <div class="home__thumbnail__image">
+                            <img src="images_Home/Home-06.jpg" alt="Beyond Boundaries Thumbnail" />
+                        </div>
+                    </label>
+                    
+                    <!-- Thumbnail 7 -->
+                    <label for="slide7" class="home__thumbnail">
+                        <div class="home__thumbnail__image">
+                            <img src="images_Home/Home-07.jpg" alt="Dreams Take Flight Thumbnail" />
+                        </div>
+                    </label>
+                    
+                    <!-- Thumbnail 8 -->
+                    <label for="slide8" class="home__thumbnail">
+                        <div class="home__thumbnail__image">
+                            <img src="images_Home/Home-08.jpg" alt="World Beauty Thumbnail" />
+                        </div>
+                    </label>
+                </div>
+            </aside>
+                
+                <a href="../deals/deals.html" class="home__btn cta-btn primary-btn" id="startExploringBtn">
+                Start Exploring
+                </a>
+            </div>
+        </section>
+
+        <!-- Featured Travel Destinations Carousel (Small Size) -->
+<section class="featured-destinations-section">
+    <div class="container">
+        <h2 class="text-center mb-4">See The World With Us</h2>
+    </div>
+    
+    <div class="photo-carousel-small">
+        <div class="carousel-track" id="featuredCarouselTrack">
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1968&q=80" alt="Tropical Beach">
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2075&q=80" alt="Santorini Greece">
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Maldives Bungalow">
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1434394354979-a235cd36269d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Swiss Alps">
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Mountain Hiking">
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1505832018823-50331d70d237?q=80&w=2108&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Northern Lights">
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1546436836-07a91091f160?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" alt="New York City">
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Tokyo City">
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Paris Eiffel Tower">
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Machu Picchu">
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2092&q=80" alt="Kyoto Temple">
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Nepal Trekking">
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="Lake Louise">
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Mountain Lake">
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="African Safari">
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Hot Air Balloon">
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2076&q=80" alt="Tropical Waterfall">
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" alt="Nature Landscape">
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Amalfi Coast">
+            </div>
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1543785734-4b6e564642f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Desert Safari">
+            </div>
+        </div>
+        
+        <button class="carousel-control carousel-prev" id="featuredCarouselPrev">
+            <i class="fa fa-chevron-left"></i>
+        </button>
+        <button class="carousel-control carousel-next" id="featuredCarouselNext">
+            <i class="fa fa-chevron-right"></i>
+        </button>
+        
+        <div class="carousel-nav" id="featuredCarouselNav">
+            <!-- Navigation dots will be added by JavaScript -->
+        </div>
+    </div>
+</section>
+
+        <!-- Featured Destinations Section -->
+        <section class="features" id="destinations">
+            <div class="container">
+                <h1>Featured Destinations</h1>
+                <p class="section-subtitle">Discover handpicked destinations for unforgettable experiences</p>
+                <div class="row">
+                    <!-- Destination 1 -->
+                    <div class="col-md-4">
+                        <article class="feature-box">
+                            <div class="feature-img">
+                                <img src="../images/1.jpg" alt="Los Angeles"> <!-- FIXED: Go UP one level -->
+                                <div class="price"><p>$78</p></div>
+                                <div class="rating">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                </div>
+                            </div>
+                            <div class="feature-details">
+                                <h4>Los Angeles</h4>
+                                <p>Experience the glamour and excitement of Los Angeles with its beautiful beaches, Hollywood attractions, and vibrant culture.</p>
+                                <div class="feature-meta">
+                                    <span><i class="fa fa-map-marker"></i> Los Angeles</span>
+                                    <span><i class="fa fa-sun-o"></i> 4 days</span>
+                                    <span><i class="fa fa-moon-o"></i> 3 nights</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <!-- Destination 2 -->
+                    <div class="col-md-4">
+                        <article class="feature-box">
+                            <div class="feature-img">
+                                <img src="../images/2.jpg" alt="Paris"> <!-- FIXED: Go UP one level -->
+                                <div class="price"><p>$92</p></div>
+                                <div class="rating">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half-o"></i>
+                                </div>
+                            </div>
+                            <div class="feature-details">
+                                <h4>Paris</h4>
+                                <p>Discover the romance and beauty of Paris with its iconic landmarks, exquisite cuisine, and rich artistic heritage.</p>
+                                <div class="feature-meta">
+                                    <span><i class="fa fa-map-marker"></i> Paris</span>
+                                    <span><i class="fa fa-sun-o"></i> 5 days</span>
+                                    <span><i class="fa fa-moon-o"></i> 4 nights</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Destination 3 -->
+                    <div class="col-md-4">
+                        <article class="feature-box">
+                            <div class="feature-img">
+                                <img src="../images/3.jpg" alt="Tokyo"> <!-- FIXED: Go UP one level -->
+                                <div class="price"><p>$115</p></div>
+                                <div class="rating">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half-o"></i>
+                                </div>
+                            </div>
+                            <div class="feature-details">
+                                <h4>Tokyo</h4>
+                                <p>Immerse yourself in the vibrant energy of Tokyo, where ancient traditions meet cutting-edge technology and pop culture.</p>
+                                <div class="feature-meta">
+                                    <span><i class="fa fa-map-marker"></i> Tokyo</span>
+                                    <span><i class="fa fa-sun-o"></i> 6 days</span>
+                                    <span><i class="fa fa-moon-o"></i> 5 nights</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Travel Gallery Section -->
+        <section class="gallery" id="gallery">
+            <div class="container">
+                <h1>Travel Gallery</h1>
+                <p class="section-subtitle">Explore stunning visuals from around the world</p>
+                <div class="row">
+                    <div class="col-md-3">
+                        <figure class="gallery-box">
+                            <img src="../images/travel-1.jpg" alt="Los Angeles"> <!-- FIXED: Go UP one level -->
+                            <figcaption>Los Angeles</figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-md-3">
+                        <figure class="gallery-box">
+                            <img src="../images/travel-2.jpg" alt="Paris"> <!-- FIXED: Go UP one level -->
+                            <figcaption>Paris</figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-md-3">
+                        <figure class="gallery-box">
+                            <img src="../images/travel-3.jpg" alt="Tokyo"> <!-- FIXED: Go UP one level -->
+                            <figcaption>Tokyo</figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-md-3">
+                        <figure class="gallery-box">
+                            <img src="../images/travel-4.jpg" alt="Dubai"> <!-- FIXED: Go UP one level -->
+                            <figcaption>Dubai</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Banner Section -->
+        <section class="banner" id="deals">
+            <div class="banner-highlights">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2>Get 30% Off on Top Destinations</h2>
+                            <p>Book your tickets before 31st March and avail 30% flat discount.</p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <a href="../booking/booking.html" class="booking-btn">Book Now</a> <!-- FIXED: Go UP one level -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- User Feedback Section -->
+        <section class="users-feedback" id="reviews">
+            <div class="container">
+                <h1>Users Review</h1>
+                <p class="section-subtitle">See what our customers say about their experiences</p>
+                <div class="row">
+                    <div class="col-md-4">
+                        <article class="user-review">
+                            <p>"Vivas Trip made my dream vacation come true! The service was exceptional and the destinations were breathtaking."</p>
+                            <h5>Pravel Sharma</h5>
+                            <small>Los Angeles</small>
+                        </article>
+                        <img src="../images/user1.jpg" alt="User 1"> <!-- FIXED: Go UP one level -->
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="user-review">
+                            <p>"Amazing experience from start to finish. The attention to detail and customer service was outstanding!"</p>
+                            <h5>Sneha Kapoor</h5>
+                            <small>Paris</small>
+                        </article>
+                        <img src="../images/user2.jpg" alt="User 2"> <!-- FIXED: Go UP one level -->
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="user-review">
+                            <p>"I've traveled with many companies, but Vivas Trip stands out for their professionalism and amazing deals."</p>
+                            <h5>John Doe</h5>
+                            <small>Tokyo</small>
+                        </article>
+                        <img src="../images/user3.jpg" alt="User 3"> <!-- FIXED: Go UP one level -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+  <!-- Footer - Same as main page -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h4 class="brand-glow">Vivas Trip</h4>
+                    <p>Your trusted partner for unforgettable travel experiences. Discover the world with confidence and create memories that last a lifetime.</p>
+                </div>
+                <div class="col-md-3">
+                    <h4>Features</h4>
+                    <p>Deals and Offers</p>
+                    <p>Customer Reviews</p>
+                    <p>Cancellation Policy</p>
+                </div>
+                <div class="col-md-3">
+                    <h4>Quick Contact</h4>
+                    <p><i class="fa fa-phone-square"></i> 0917-123-4567</p>
+                    <p><i class="fa fa-envelope"></i> hello@vivastrip.com</p>
+                    <p><i class="fa fa-home"></i> 123 Travel Street, Makati City</p>
+                </div>
+                <div class="col-md-3">
+                    <h4>Follow Us</h4>
+                    <p><i class="fa fa-facebook-official"></i> Facebook</p>
+                    <p><i class="fa fa-youtube-play"></i> YouTube</p>
+                    <p><i class="fa fa-twitter"></i> Twitter</p>
+                </div>
+            </div>
+            <hr>
+            <p class="copyright">Made with <i class="fa fa-heart"></i> by Vivas Trip Team</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot Container -->
+    <div class="chatbot-container">
+        <button class="chatbot-toggle" id="chatbotToggle">
+            <i class="fa fa-comments"></i>
+        </button>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <div class="chatbot-title">Travel Assistant</div>
+                <button class="chatbot-close" id="chatbotClose">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot-message">
+                    Hi! I'm your travel assistant. How can I help you today?
+                </div>
+            </div>
+            <div class="typing-indicator" id="typingIndicator">
+                Assistant is typing<span class="typing-dots"><span>.</span><span>.</span><span>.</span></span>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Ask me about travel...">
+                <button id="chatbotSend">
+                    <i class="fa fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Load ALL scripts only ONCE at the bottom -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="slider.js"></script> <!-- FIXED: Same folder -->
+    <script src="search.js"></script> <!-- FIXED: Same folder -->
+    <script src="chatbot.js"></script> <!-- FIXED: Same folder -->
+    <!-- Remove maps.js since it's not needed in home page -->
+</body>
+</html>

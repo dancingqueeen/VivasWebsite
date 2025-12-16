@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Booking | VivasTrip | Design Your Journey</title>
+    
+    <!-- Load stylesheets -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 4.7.0 for compatibility with fa prefix -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    
+    <!-- Your stylesheets -->
+    <link rel="stylesheet" href="../home/style.css"> <!-- Go UP one level -->
+    <link rel="stylesheet" href="custom.css"> <!-- Same folder -->
+    
+    <!-- Favicon & meta tags -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+    <meta name="theme-color" content="#1a6dbe">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+<header class="header">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <!-- Brand/Logo -->
+            <a class="navbar-brand" href="../home/index.html"> <!-- Go UP one level -->
+                <span class="brand-glow">Vivas Trip</span>
+                <small class="slogan">Explore More. Worry Less.</small>
+            </a>
+            
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Navigation Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <!-- Home -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../home/index.html"> <!-- Go UP one level -->
+                            <i class="fa fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <!-- Book a Trip -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../booking/booking.html"> <!-- Go UP one level -->
+                            <i class="fa fa-plane me-1"></i>Book a Trip
+                        </a>
+                    </li>
+                    <!-- Custom Booking (Current Page) -->
+                    <li class="nav-item">
+                        <a class="nav-link active" href="custom.html"> <!-- Same folder -->
+                            <i class="fa fa-cogs me-1"></i>Custom Booking
+                        </a>
+                    </li>
+                    <!-- Special Deals -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../deals/deals.html"> <!-- FIXED: Changed av-link to nav-link -->
+                            <i class="fa fa-percent me-1"></i>Special Deals
+                        </a>
+                    </li>
+                    <!-- Maps -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../maps/maps.html"> <!-- Go UP one level -->
+                            <i class="fa fa-map-marker me-1"></i>Maps
+                        </a>
+                    </li>
+                    <!-- Contact Us -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../contact/contact.html"> <!-- Go UP one level -->
+                            <i class="fa fa-envelope me-1"></i>Contact Us
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Header Actions (Login Button) -->
+                <div class="header-actions ms-3">
+                    <a href="../Login/dummy/index.html" class="login-btn"> <!-- Go UP one level -->
+                        <i class="fa fa-user me-1"></i>Logout
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+    <!-- Custom Booking Content -->
+    <main class="custom-booking-page">
+        <!-- Background Elements -->
+        <div class="background-elements">
+            <div class="bg-circle circle-1"></div>
+            <div class="bg-circle circle-2"></div>
+            <div class="bg-circle circle-3"></div>
+        </div>
+
+        <!-- CONTENT WRAPPER -->
+        <div class="content-background">
+            <div class="main-container">
+                <div class="container">
+                    <!-- Progress Steps -->
+                    <div class="journey-steps">
+                        <div class="step-indicator active" data-step="1">
+                            <div class="step-dot">
+                                <span>1</span>
+                            </div>
+                            <span class="step-name">Traveler Details</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step-indicator" data-step="2">
+                            <div class="step-dot">
+                                <span>2</span>
+                            </div>
+                            <span class="step-name">Trip Details</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step-indicator" data-step="3">
+                            <div class="step-dot">
+                                <span>3</span>
+                            </div>
+                            <span class="step-name">Complete</span>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="bookingProgress"></div>
+                    </div>
+
+                    <!-- Step 1: Traveler Details -->
+                    <section id="step1" class="step-section active">
+                        <div class="section-header">
+                            <h2><i class="fas fa-users"></i> Traveler Details</h2>
+                            <p class="section-subtitle">Enter information for up to 5 travelers in your group</p>
+                        </div>
+
+                        <form action="submit_booking.php" method="POST" class="journey-form">
+                            <div class="form-card">
+                                <div class="card-title">
+                                    <div class="title-icon">
+                                        <i class="fas fa-user-friends"></i>
+                                    </div>
+                                    <h3>Primary Traveler (Required)</h3>
+                                </div>
+                                
+                                <div class="form-grid">
+                                    <div class="input-group">
+                                        <label for="traveler1_name">
+                                            <i class="fas fa-user"></i>
+                                            Traveler 1 - Full Name *
+                                        </label>
+                                        <input type="text" id="traveler1_name" name="traveler1_name" required 
+                                               placeholder="John Smith" class="modern-input">
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="traveler1_email">
+                                            <i class="fas fa-envelope"></i>
+                                            Traveler 1 - Email *
+                                        </label>
+                                        <input type="email" id="traveler1_email" name="traveler1_email" required 
+                                               placeholder="john@example.com" class="modern-input">
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="traveler1_phone">
+                                            <i class="fas fa-phone"></i>
+                                            Traveler 1 - Phone *
+                                        </label>
+                                        <input type="tel" id="traveler1_phone" name="traveler1_phone" required 
+                                               placeholder="+1 (234) 567-8900" class="modern-input">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Additional Travelers (Optional) -->
+                            <div class="form-card">
+                                <div class="card-title">
+                                    <div class="title-icon">
+                                        <i class="fas fa-user-plus"></i>
+                                    </div>
+                                    <h3>Additional Travelers (Optional)</h3>
+                                </div>
+                                
+                                <!-- Traveler 2 -->
+                                <div class="form-grid">
+                                    <div class="input-group">
+                                        <label for="traveler2_name">
+                                            <i class="fas fa-user"></i>
+                                            Traveler 2 - Full Name
+                                        </label>
+                                        <input type="text" id="traveler2_name" name="traveler2_name" 
+                                               placeholder="Jane Smith" class="modern-input">
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="traveler2_email">
+                                            <i class="fas fa-envelope"></i>
+                                            Traveler 2 - Email
+                                        </label>
+                                        <input type="email" id="traveler2_email" name="traveler2_email" 
+                                               placeholder="jane@example.com" class="modern-input">
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="traveler2_phone">
+                                            <i class="fas fa-phone"></i>
+                                            Traveler 2 - Phone
+                                        </label>
+                                        <input type="tel" id="traveler2_phone" name="traveler2_phone" 
+                                               placeholder="+1 (234) 567-8901" class="modern-input">
+                                    </div>
+                                </div>
+                                
+                                <!-- Traveler 3 -->
+                                <div class="form-grid">
+                                    <div class="input-group">
+                                        <label for="traveler3_name">
+                                            <i class="fas fa-user"></i>
+                                            Traveler 3 - Full Name
+                                        </label>
+                                        <input type="text" id="traveler3_name" name="traveler3_name" 
+                                               placeholder="Bob Johnson" class="modern-input">
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="traveler3_email">
+                                            <i class="fas fa-envelope"></i>
+                                            Traveler 3 - Email
+                                        </label>
+                                        <input type="email" id="traveler3_email" name="traveler3_email" 
+                                               placeholder="bob@example.com" class="modern-input">
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="traveler3_phone">
+                                            <i class="fas fa-phone"></i>
+                                            Traveler 3 - Phone
+                                        </label>
+                                        <input type="tel" id="traveler3_phone" name="traveler3_phone" 
+                                               placeholder="+1 (234) 567-8902" class="modern-input">
+                                    </div>
+                                </div>
+                                
+                                <!-- Traveler 4 -->
+                                <div class="form-grid">
+                                    <div class="input-group">
+                                        <label for="traveler4_name">
+                                            <i class="fas fa-user"></i>
+                                            Traveler 4 - Full Name
+                                        </label>
+                                        <input type="text" id="traveler4_name" name="traveler4_name" 
+                                               placeholder="Alice Brown" class="modern-input">
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="traveler4_email">
+                                            <i class="fas fa-envelope"></i>
+                                            Traveler 4 - Email
+                                        </label>
+                                        <input type="email" id="traveler4_email" name="traveler4_email" 
+                                               placeholder="alice@example.com" class="modern-input">
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="traveler4_phone">
+                                            <i class="fas fa-phone"></i>
+                                            Traveler 4 - Phone
+                                        </label>
+                                        <input type="tel" id="traveler4_phone" name="traveler4_phone" 
+                                               placeholder="+1 (234) 567-8903" class="modern-input">
+                                    </div>
+                                </div>
+                                
+                                <!-- Traveler 5 -->
+                                <div class="form-grid">
+                                    <div class="input-group">
+                                        <label for="traveler5_name">
+                                            <i class="fas fa-user"></i>
+                                            Traveler 5 - Full Name
+                                        </label>
+                                        <input type="text" id="traveler5_name" name="traveler5_name" 
+                                               placeholder="Charlie Wilson" class="modern-input">
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="traveler5_email">
+                                            <i class="fas fa-envelope"></i>
+                                            Traveler 5 - Email
+                                        </label>
+                                        <input type="email" id="traveler5_email" name="traveler5_email" 
+                                               placeholder="charlie@example.com" class="modern-input">
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="traveler5_phone">
+                                            <i class="fas fa-phone"></i>
+                                            Traveler 5 - Phone
+                                        </label>
+                                        <input type="tel" id="traveler5_phone" name="traveler5_phone" 
+                                               placeholder="+1 (234) 567-8904" class="modern-input">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Travel Details -->
+                            <div class="form-card">
+                                <div class="card-title">
+                                    <div class="title-icon">
+                                        <i class="fas fa-plane"></i>
+                                    </div>
+                                    <h3>Travel Details</h3>
+                                </div>
+                                
+                                <div class="form-grid">
+                                    <div class="input-group">
+                                        <label for="trip_type">
+                                            <i class="fas fa-suitcase"></i>
+                                            Trip Type *
+                                        </label>
+                                        <select id="trip_type" name="trip_type" required class="modern-select">
+                                            <option value="">Select trip type</option>
+                                            <option value="vacation">🏖️ Vacation</option>
+                                            <option value="honeymoon">💕 Honeymoon</option>
+                                            <option value="adventure">🧗‍♀️ Adventure</option>
+                                            <option value="business">💼 Business</option>
+                                            <option value="family">👨‍👩‍👧‍👦 Family Trip</option>
+                                            <option value="friends">👫 Friends Getaway</option>
+                                            <option value="solo">🧭 Solo Travel</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="start_date">
+                                            <i class="fas fa-calendar-alt"></i>
+                                            Start Date *
+                                        </label>
+                                        <input type="date" id="start_date" name="start_date" required class="modern-input">
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="end_date">
+                                            <i class="fas fa-calendar-check"></i>
+                                            End Date *
+                                        </label>
+                                        <input type="date" id="end_date" name="end_date" required class="modern-input">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-grid">
+                                    <div class="input-group">
+                                        <label for="flexible_dates">
+                                            <i class="fas fa-calendar"></i>
+                                            Flexible Dates?
+                                        </label>
+                                        <div class="checkbox-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" id="flexible_dates" name="flexible_dates" value="1">
+                                                <span class="checkbox-custom"></span>
+                                                <span>Yes, my dates are flexible</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Destination & Preferences -->
+                            <div class="form-card">
+                                <div class="card-title">
+                                    <div class="title-icon">
+                                        <i class="fas fa-globe-americas"></i>
+                                    </div>
+                                    <h3>Destination & Preferences</h3>
+                                </div>
+                                
+                                <div class="form-grid">
+                                    <div class="input-group">
+                                        <label for="destination">
+                                            <i class="fas fa-map-pin"></i>
+                                            Preferred Destination(s) *
+                                        </label>
+                                        <input type="text" id="destination" name="destination" required 
+                                               placeholder="e.g., Tokyo, Japan or Multiple destinations" class="modern-input">
+                                        <small class="input-hint">You can list multiple destinations separated by commas</small>
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="accommodation">
+                                            <i class="fas fa-bed"></i>
+                                            Accommodation Preference *
+                                        </label>
+                                        <select id="accommodation" name="accommodation" required class="modern-select">
+                                            <option value="">Select accommodation</option>
+                                            <option value="hotel">🏨 Hotel</option>
+                                            <option value="resort">🏖️ Resort</option>
+                                            <option value="hostel">🛏️ Hostel</option>
+                                            <option value="villa">🏠 Villa/Apartment</option>
+                                            <option value="airbnb">🏡 Airbnb</option>
+                                            <option value="guesthouse">🏘️ Guest House</option>
+                                            <option value="camping">⛺ Camping</option>
+                                            <option value="none">🚫 None needed</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-grid">
+                                    <div class="input-group">
+                                        <label for="budget">
+                                            <i class="fas fa-coins"></i>
+                                            Estimated Budget per Person *
+                                        </label>
+                                        <div class="budget-input">
+                                            <span class="currency">$</span>
+                                            <input type="number" id="budget" name="budget" min="0" step="100" required 
+                                                   placeholder="Enter budget per person" class="modern-input">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Activities & Interests -->
+                            <div class="form-card">
+                                <div class="card-title">
+                                    <div class="title-icon">
+                                        <i class="fas fa-hiking"></i>
+                                    </div>
+                                    <h3>Activities & Interests (Choose one)</h3>
+                                </div>
+                                
+                                <div class="activities-grid">
+                                    <div class="input-group">
+                                        <label>
+                                            <i class="fas fa-star"></i>
+                                            Select Your Primary Interest *
+                                        </label>
+                                        <div class="horizontal-grid">
+                                            <label class="radio-label">
+                                                <input type="radio" name="activities" value="sightseeing" required>
+                                                <span class="radio-custom"></span>
+                                                <span>🏛️ Sightseeing</span>
+                                            </label>
+                                            <label class="radio-label">
+                                                <input type="radio" name="activities" value="adventure">
+                                                <span class="radio-custom"></span>
+                                                <span>🧗‍♀️ Adventure Sports</span>
+                                            </label>
+                                            <label class="radio-label">
+                                                <input type="radio" name="activities" value="cultural">
+                                                <span class="radio-custom"></span>
+                                                <span>🎭 Cultural Activities</span>
+                                            </label>
+                                            <label class="radio-label">
+                                                <input type="radio" name="activities" value="wellness">
+                                                <span class="radio-custom"></span>
+                                                <span>🧘‍♀️ Wellness & Spa</span>
+                                            </label>
+                                            <label class="radio-label">
+                                                <input type="radio" name="activities" value="food">
+                                                <span class="radio-custom"></span>
+                                                <span>🍜 Food & Dining</span>
+                                            </label>
+                                            <label class="radio-label">
+                                                <input type="radio" name="activities" value="shopping">
+                                                <span class="radio-custom"></span>
+                                                <span>🛍️ Shopping</span>
+                                            </label>
+                                            <label class="radio-label">
+                                                <input type="radio" name="activities" value="beach">
+                                                <span class="radio-custom"></span>
+                                                <span>🏖️ Beach & Relaxation</span>
+                                            </label>
+                                            <label class="radio-label">
+                                                <input type="radio" name="activities" value="nightlife">
+                                                <span class="radio-custom"></span>
+                                                <span>🌃 Nightlife</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label for="special_requests">
+                                        <i class="fas fa-heart"></i>
+                                        Special Requests or Notes
+                                    </label>
+                                    <textarea id="special_requests" name="special_requests" rows="4" 
+                                              placeholder="Any special requirements, dietary needs, accessibility requirements, or specific requests..."
+                                              class="modern-textarea"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Transportation Preferences -->
+                            <div class="form-card">
+                                <div class="card-title">
+                                    <div class="title-icon">
+                                        <i class="fas fa-car"></i>
+                                    </div>
+                                    <h3>Transportation Preferences (Choose one)</h3>
+                                </div>
+                                
+                                <div class="transportation-grid">
+                                    <div class="input-group">
+                                        <label>
+                                            <i class="fas fa-train"></i>
+                                            Preferred Transportation Mode *
+                                        </label>
+                                        <div class="horizontal-grid">
+                                            <label class="radio-label">
+                                                <input type="radio" name="transportation" value="flight" required>
+                                                <span class="radio-custom"></span>
+                                                <span>✈️ Flight</span>
+                                            </label>
+                                            <label class="radio-label">
+                                                <input type="radio" name="transportation" value="train">
+                                                <span class="radio-custom"></span>
+                                                <span>🚆 Train</span>
+                                            </label>
+                                            <label class="radio-label">
+                                                <input type="radio" name="transportation" value="bus">
+                                                <span class="radio-custom"></span>
+                                                <span>🚌 Bus</span>
+                                            </label>
+                                            <label class="radio-label">
+                                                <input type="radio" name="transportation" value="car_rental">
+                                                <span class="radio-custom"></span>
+                                                <span>🚗 Car Rental</span>
+                                            </label>
+                                            <label class="radio-label">
+                                                <input type="radio" name="transportation" value="cruise">
+                                                <span class="radio-custom"></span>
+                                                <span>🛳️ Cruise</span>
+                                            </label>
+                                            <label class="radio-label">
+                                                <input type="radio" name="transportation" value="private_transfer">
+                                                <span class="radio-custom"></span>
+                                                <span>🚙 Private Transfer</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Emergency Contact -->
+                            <div class="form-card">
+                                <div class="card-title">
+                                    <div class="title-icon">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <h3>Emergency Contact (Optional)</h3>
+                                </div>
+                                
+                                <div class="form-grid">
+                                    <div class="input-group">
+                                        <label for="emergency_name">
+                                            <i class="fas fa-user-shield"></i>
+                                            Emergency Contact Name
+                                        </label>
+                                        <input type="text" id="emergency_name" name="emergency_name" 
+                                               placeholder="Contact person name" class="modern-input">
+                                    </div>
+                                    
+                                    <div class="input-group">
+                                        <label for="emergency_phone">
+                                            <i class="fas fa-phone-alt"></i>
+                                            Emergency Contact Phone
+                                        </label>
+                                        <input type="tel" id="emergency_phone" name="emergency_phone" 
+                                               placeholder="Emergency contact number" class="modern-input">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Hidden Fields -->
+                            <input type="hidden" id="traveler_count" name="traveler_count" value="1">
+                            
+                            <!-- Submit Button -->
+                            <div class="form-navigation">
+                                <button type="submit" class="primary-btn submit-btn">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Submit Booking Request
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Step 2: Complete (Success Message) -->
+                    <section id="step2" class="step-section">
+                        <div class="success-screen">
+                            <div class="success-icon">
+                                <div class="icon-circle">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="success-content">
+                                <h2>Booking Request Submitted! ✨</h2>
+                                <p class="success-message">
+                                    Thank you for your custom booking request. Our travel experts will review your 
+                                    preferences and contact you within 24 hours with personalized options.
+                                </p>
+                                
+                                <div class="next-steps">
+                                    <h3><i class="fas fa-clock"></i> What Happens Next:</h3>
+                                    <ul>
+                                        <li><i class="fas fa-check-circle"></i> Expert review of your preferences</li>
+                                        <li><i class="fas fa-check-circle"></i> Personalized itinerary options</li>
+                                        <li><i class="fas fa-check-circle"></i> Contact within 24 hours</li>
+                                        <li><i class="fas fa-check-circle"></i> Customized pricing & packages</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="contact-card">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-headset"></i>
+                                    </div>
+                                    <div class="contact-details">
+                                        <h4>Need Immediate Assistance?</h4>
+                                        <p class="phone-large">0917-123-4567</p>
+                                        <p class="availability">Available 24/7 • Group Travel Specialists</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="action-buttons">
+                                    <a href="custom.html" class="primary-btn">
+                                        <i class="fas fa-plus"></i>
+                                        New Booking Request
+                                    </a>
+                                    <a href="../dashboard.php" class="secondary-btn"> <!-- Fixed path -->
+                                        <i class="fas fa-history"></i>
+                                        View My Bookings
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+  <!-- Footer - Same as main page -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h4 class="brand-glow">Vivas Trip</h4>
+                    <p>Your trusted partner for unforgettable travel experiences. Discover the world with confidence and create memories that last a lifetime.</p>
+                </div>
+                <div class="col-md-3">
+                    <h4>Features</h4>
+                    <p>Deals and Offers</p>
+                    <p>Customer Reviews</p>
+                    <p>Cancellation Policy</p>
+                </div>
+                <div class="col-md-3">
+                    <h4>Quick Contact</h4>
+                    <p><i class="fa fa-phone-square"></i> 0917-123-4567</p>
+                    <p><i class="fa fa-envelope"></i> hello@vivastrip.com</p>
+                    <p><i class="fa fa-home"></i> 123 Travel Street, Makati City</p>
+                </div>
+                <div class="col-md-3">
+                    <h4>Follow Us</h4>
+                    <p><i class="fa fa-facebook-official"></i> Facebook</p>
+                    <p><i class="fa fa-youtube-play"></i> YouTube</p>
+                    <p><i class="fa fa-twitter"></i> Twitter</p>
+                </div>
+            </div>
+            <hr>
+            <p class="copyright">Made with <i class="fa fa-heart"></i> by Vivas Trip Team</p>
+        </div>
+    </footer>
+
+    <!-- Add Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

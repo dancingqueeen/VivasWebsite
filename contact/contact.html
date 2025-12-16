@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - VivasTrip | Your Adventure Awaits</title>
+    
+    <!-- Same stylesheets as main page -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Main header styles - go UP one level to home folder -->
+    <link rel="stylesheet" href="../home/style.css">
+    <!-- Contact-specific styles - same folder -->
+    <link rel="stylesheet" href="contact.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+    <meta name="theme-color" content="#1a6dbe">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+<!-- Header Section -->
+<header class="header">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <!-- Brand/Logo -->
+            <a class="navbar-brand" href="../home/index.html">
+                <span class="brand-glow">Vivas Trip</span>
+                <small class="slogan">Explore More. Worry Less.</small>
+            </a>
+            
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Navigation Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <!-- Home -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../home/index.html">
+                            <i class="fa fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <!-- Book a Trip -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../booking/booking.html">
+                            <i class="fa fa-plane me-1"></i>Book a Trip
+                        </a>
+                    </li>
+                    <!-- Custom Booking -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../custom/custom.html">
+                            <i class="fa fa-cogs me-1"></i>Custom Booking
+                        </a>
+                    </li>
+                    <!-- Special Deals -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../deals/deals.html">
+                            <i class="fa fa-percent me-1"></i>Special Deals
+                        </a>
+                    </li>
+                    <!-- Maps -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="../maps/maps.html">
+                            <i class="fa fa-map-marker me-1"></i>Maps
+                        </a>
+                    </li>
+                    <!-- Contact Us (Current Page) -->
+                    <li class="nav-item">
+                        <a class="nav-link active" href="contact.html">
+                            <i class="fa fa-envelope me-1"></i>Contact Us
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Header Actions (Login Button) -->
+                <div class="header-actions ms-3">
+                    <a href="../Login/dummy/index.html" class="login-btn">
+                        <i class="fa fa-user me-1"></i>Logout
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="contact-hero-content">
+                <h1 class="contact-hero-title">Get in Touch With Us</h1>
+                <p class="contact-hero-subtitle">Your journey begins with a conversation. Let's plan your next adventure together!</p>
+                <div class="contact-hero-highlight">
+                    <i class="fa fa-headset"></i>
+                    <span class="highlight-text">24/7 Travel Support</span>
+                    <span class="highlight-number">0917-123-4567</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="contact-main">
+        <div class="container">
+            <div class="row">
+                <!-- Left Column: Contact Information -->
+                <div class="col-lg-4">
+                    <div class="contact-info-section">
+                        <!-- Quick Contact Card -->
+                        <div class="contact-card quick-contact">
+                            <div class="card-icon">
+                                <i class="fa fa-bolt"></i>
+                            </div>
+                            <h3>Quick Contact</h3>
+                            <div class="contact-item">
+                                <i class="fa fa-phone"></i>
+                                <div>
+                                    <h4>Call Us</h4>
+                                    <p class="phone-number">0917-123-4567</p>
+                                    <small>Main Hotline</small>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fa fa-whatsapp"></i>
+                                <div>
+                                    <h4>WhatsApp</h4>
+                                    <p class="phone-number">0917-123-4567</p>
+                                    <small>Instant Messaging</small>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fa fa-envelope"></i>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p class="email">info@vivastrip.com</p>
+                                    <small>General Inquiries</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Business Hours Card -->
+                        <div class="contact-card business-hours">
+                            <div class="card-icon">
+                                <i class="fa fa-clock-o"></i>
+                            </div>
+                            <h3>Business Hours</h3>
+                            <div class="hours-list">
+                                <div class="hour-item">
+                                    <span>Monday - Friday</span>
+                                    <span>9:00 AM – 6:00 PM</span>
+                                </div>
+                                <div class="hour-item">
+                                    <span>Saturday</span>
+                                    <span>10:00 AM – 4:00 PM</span>
+                                </div>
+                                <div class="hour-item">
+                                    <span>Sunday</span>
+                                    <span>Emergency Support Only</span>
+                                </div>
+                            </div>
+                            <div class="timezone">
+                                <i class="fa fa-globe"></i>
+                                <span>Philippine Standard Time (PST)</span>
+                            </div>
+                        </div>
+
+                        <!-- Emergency Contact -->
+                        <div class="contact-card emergency-contact">
+                            <div class="card-icon">
+                                <i class="fa fa-life-ring"></i>
+                            </div>
+                            <h3>Emergency Contact</h3>
+                            <p>For urgent travel assistance while you're on your journey:</p>
+                            <div class="emergency-number">
+                                <i class="fa fa-phone"></i>
+                                <span>0917-123-4567</span>
+                            </div>
+                            <small>Available 24/7 for traveling customers</small>
+                        </div>
+
+                        <!-- Physical Address -->
+                        <div class="contact-card address-card">
+                            <div class="card-icon">
+                                <i class="fa fa-map-marker"></i>
+                            </div>
+                            <h3>Visit Our Office</h3>
+                            <address>
+                                <p><strong>VivasTrip Headquarters</strong></p>
+                                <p>123 Travel Street, Makati City</p>
+                                <p>Metro Manila, Philippines 1200</p>
+                            </address>
+                            <a href="https://maps.google.com/?q=VivasTrip+Makati" class="map-link" target="_blank">
+                                <i class="fa fa-map"></i> View on Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Contact Form & Additional Info -->
+                <div class="col-lg-8">
+                    <!-- Contact Form Card -->
+                    <div class="contact-form-card">
+                        <div class="card-header">
+                            <h2><i class="fa fa-paper-plane"></i> Send Us a Message</h2>
+                            <p>Fill out the form below and our travel experts will get back to you within 24 hours.</p>
+                        </div>
+                        
+                        <form id="contactForm" method="POST" action="save-contact.php" enctype="multipart/form-data">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="name"><i class="fa fa-user"></i> Full Name *</label>
+                                        <input type="text" id="name" name="name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="email"><i class="fa fa-envelope"></i> Email Address *</label>
+                                        <input type="email" id="email" name="email" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="phone"><i class="fa fa-phone"></i> Phone Number *</label>
+                                        <input type="tel" id="phone" name="phone" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="subject"><i class="fa fa-tag"></i> Subject *</label>
+                                        <select id="subject" name="subject" required>
+                                            <option value="">Select inquiry type</option>
+                                            <option value="booking">Booking Inquiry</option>
+                                            <option value="custom_tour">Custom Tour Request</option>
+                                            <option value="group_travel">Group Travel</option>
+                                            <option value="support">Customer Support</option>
+                                            <option value="feedback">Feedback/Suggestion</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message"><i class="fa fa-comment"></i> Your Message *</label>
+                                <textarea id="message" name="message" rows="5" required 
+                                          placeholder="Tell us about your travel plans, questions, or special requests..."></textarea>
+                            </div>
+                            
+                            <!-- Itinerary Attachment (Optional) -->
+                            <div class="form-group optional-section">
+                                <label><i class="fa fa-map"></i> Attach Your Itinerary (Optional)</label>
+                                <div class="itinerary-attachment">
+                                    <input type="file" id="itineraryFile" name="itinerary" accept=".pdf,.doc,.docx,.jpg,.png">
+                                    <label for="itineraryFile" class="file-label">
+                                        <i class="fa fa-upload"></i> Upload File
+                                    </label>
+                                    <span class="file-note">PDF, Word, or images (Max 5MB)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="submit-btn">
+                                    <i class="fa fa-paper-plane"></i> Send Message
+                                </button>
+                                <small>By submitting, you agree to our <a href="#" class="privacy-policy-link">Privacy Policy</a></small>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Social Media & Online Channels -->
+                    <div class="social-media-section">
+                        <h3><i class="fa fa-share-alt"></i> Connect With Us Online</h3>
+                        <div class="social-links">
+                            <a href="#" class="social-link facebook">
+                                <i class="fa fa-facebook"></i>
+                                <span>Facebook</span>
+                            </a>
+                            <a href="#" class="social-link instagram">
+                                <i class="fa fa-instagram"></i>
+                                <span>Instagram</span>
+                            </a>
+                            <a href="#" class="social-link twitter">
+                                <i class="fa fa-twitter"></i>
+                                <span>Twitter</span>
+                            </a>
+                            <a href="#" class="social-link linkedin">
+                                <i class="fa fa-linkedin"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Support & Booking Details -->
+                    <div class="support-section">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="support-card">
+                                    <div class="support-icon">
+                                        <i class="fa fa-calendar-check-o"></i>
+                                    </div>
+                                    <h4>Booking Hotline</h4>
+                                    <p class="support-number">0917-123-4567</p>
+                                    <p class="support-description">Dedicated line for urgent bookings and reservations</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="support-card">
+                                    <div class="support-icon">
+                                        <i class="fa fa-support"></i>
+                                    </div>
+                                    <h4>Customer Support</h4>
+                                    <p class="support-email">support@vivastrip.com</p>
+                                    <p class="support-description">Specialized support for existing bookings</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Quick Links -->
+                    <div class="faq-section">
+                        <h3><i class="fa fa-question-circle"></i> Quick Help</h3>
+                        <div class="faq-links">
+                            <a href="#" class="faq-link" data-faq="booking">
+                                <i class="fa fa-calendar"></i>
+                                How to Book?
+                            </a>
+                            <a href="#" class="faq-link" data-faq="payment">
+                                <i class="fa fa-credit-card"></i>
+                                Payment Methods
+                            </a>
+                            <a href="#" class="faq-link" data-faq="cancellation">
+                                <i class="fa fa-ban"></i>
+                                Cancellation Policy
+                            </a>
+                            <a href="#" class="faq-link" data-faq="visa">
+                                <i class="fa fa-passport"></i>
+                                Visa Requirements
+                            </a>
+                            <a href="#" class="faq-link" data-faq="insurance">
+                                <i class="fa fa-shield"></i>
+                                Travel Insurance
+                            </a>
+                            <a href="#" class="faq-link see-all" data-faq="all">
+                                <i class="fa fa-list"></i>
+                                See All FAQs
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Agency Information -->
+                    <div class="agency-info">
+                        <div class="agency-badge">
+                            <i class="fa fa-certificate"></i>
+                            <div class="agency-details">
+                                <h4>Licensed Travel Agency</h4>
+                                <p>DOT Accreditation #: 1234-5678</p>
+                                <p>IATA Certified • Member of PATA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <div class="map-section">
+                <h3><i class="fa fa-map-marker"></i> Find Us</h3>
+                <div id="officeMap"></div>
+                <div class="map-instructions">
+                    <p><i class="fa fa-car"></i> <strong>Parking:</strong> Available in the building basement</p>
+                    <p><i class="fa fa-subway"></i> <strong>Public Transport:</strong> Nearest MRT Station: Ayala Station (10 min walk)</p>
+                    <p><i class="fa fa-wheelchair"></i> <strong>Accessibility:</strong> Wheelchair accessible entrance available</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer - Same as main page -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h4 class="brand-glow">Vivas Trip</h4>
+                    <p>Your trusted partner for unforgettable travel experiences. Discover the world with confidence and create memories that last a lifetime.</p>
+                </div>
+                <div class="col-md-3">
+                    <h4>Features</h4>
+                    <p>Deals and Offers</p>
+                    <p>Customer Reviews</p>
+                    <p>Cancellation Policy</p>
+                </div>
+                <div class="col-md-3">
+                    <h4>Quick Contact</h4>
+                    <p><i class="fa fa-phone-square"></i> 0917-123-4567</p>
+                    <p><i class="fa fa-envelope"></i> hello@vivastrip.com</p>
+                    <p><i class="fa fa-home"></i> 123 Travel Street, Makati City</p>
+                </div>
+                <div class="col-md-3">
+                    <h4>Follow Us</h4>
+                    <p><i class="fa fa-facebook-official"></i> Facebook</p>
+                    <p><i class="fa fa-youtube-play"></i> YouTube</p>
+                    <p><i class="fa fa-twitter"></i> Twitter</p>
+                </div>
+            </div>
+            <hr>
+            <p class="copyright">Made with <i class="fa fa-heart"></i> by Vivas Trip Team</p>
+        </div>
+    </footer>
+
+    <!-- Load scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="contact.js"></script> <!-- FIXED: Change back to contact.js -->
+</body>
+</html>
